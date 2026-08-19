@@ -1,28 +1,24 @@
 <?php
-// Pure PHP 8 API Configuration & Multi-Database Connection
+// Pure PHP 8 API Configuration & Multi-Database Connection Example
 
-// 1. CORS Headers (Allows your Firebase-hosted React app to communicate with Hostinger)
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Handle preflight OPTIONS request
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
 class Database {
-    // Database Driver: 'mysql' for Hostinger production, 'sqlite' for local development
     private string $driver   = 'mysql';
 
-    // --- Hostinger MySQL Database Settings ---
-    // (Configured on your Hostinger server or via environment variables)
+    // --- Hostinger MySQL Settings ---
     private string $host     = 'localhost';
-    private string $db_name  = 'u222831010_ideabank';
-    private string $username = 'u222831010_jeevz';
-    private string $password = 'YOUR_DB_PASSWORD_HERE';
+    private string $db_name  = 'YOUR_DATABASE_NAME';
+    private string $username = 'YOUR_DATABASE_USERNAME';
+    private string $password = 'YOUR_DATABASE_PASSWORD';
 
     // SQLite fallback file for local development
     private string $sqlite_file = __DIR__ . '/../ideabank.sqlite';
@@ -36,8 +32,7 @@ class Database {
         if (getenv('DB_PASS')) $this->password = getenv('DB_PASS');
         if (getenv('DB_DRIVER')) {
             $this->driver = getenv('DB_DRIVER');
-        } elseif ($this->password === 'YOUR_DB_PASSWORD_HERE' && file_exists($this->sqlite_file)) {
-            // Automatically fall back to SQLite when running locally without live DB credentials
+        } elseif ($this->password === 'YOUR_DATABASE_PASSWORD' && file_exists($this->sqlite_file)) {
             $this->driver = 'sqlite';
         }
     }
@@ -47,7 +42,6 @@ class Database {
 
         try {
             if ($this->driver === 'mysql') {
-                // Hostinger MySQL Connection
                 $dsn = "mysql:host=" . $this->host . ";dbname=" . $this->db_name . ";charset=utf8mb4";
                 $this->conn = new PDO($dsn, $this->username, $this->password, [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -55,7 +49,6 @@ class Database {
                     PDO::ATTR_EMULATE_PREPARES   => false,
                 ]);
             } else {
-                // Local SQLite Connection (Fallback)
                 $this->conn = new PDO("sqlite:" . $this->sqlite_file, null, null, [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

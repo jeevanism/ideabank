@@ -1,3 +1,21 @@
+# Environment & Secret files
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Backend secrets & configuration
+api/config.php
+!api/config.example.php
+
+# Local SQLite databases
+ideabank.sqlite
+*.sqlite
+*.sqlite3
+*.db
+
 # Dependencies
 node_modules/
 frontend/node_modules/
@@ -7,20 +25,6 @@ dist/
 frontend/dist/
 out/
 *.tgz
-
-# Environment & Secret files
-.env
-.env.*
-!.env.example
-frontend/.env
-frontend/.env.*
-!frontend/.env.example
-
-# Local SQLite databases
-ideabank.sqlite
-*.sqlite
-*.sqlite3
-*.db
 
 # Firebase caches & tokens
 .firebase/
